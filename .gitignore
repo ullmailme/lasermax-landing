@@ -1,0 +1,7 @@
+# Не публикуем на сайте
+*.rar
+*.py
+*.zip
+Thumbs.db
+desktop.ini
+Pix/*.png
