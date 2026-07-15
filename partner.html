@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ЛАЗЕРМАКС — ссылка для клиента</title>
+<style>
+  :root{
+    --bg:#F2F3F5; --card:#FFFFFF; --ink:#1A1A1A; --muted:#6B7280; --faint:#9AA1AA;
+    --hairline:#E5E7EB; --accent:#E8590C; --accent-soft:#FBE7D6; --good:#2E7D5B; --good-soft:#E3F2EA;
+    --warn:#B4690E; --warn-soft:#FDF0DC;
+    --radius:26px; --shadow:0 4px 24px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1113; --card:#181C1F; --ink:#F2F4F5; --muted:#9AA4AE; --faint:#6F7982;
+      --hairline:#282E34; --accent:#FB8B3D; --accent-soft:#3A2411; --good:#4FB088; --good-soft:#14301F;
+      --warn:#E0913A; --warn-soft:#3A2A11;
+      --shadow:0 4px 28px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#F2F3F5; --card:#FFFFFF; --ink:#1A1A1A; --muted:#6B7280; --faint:#9AA1AA;
+    --hairline:#E5E7EB; --accent:#E8590C; --accent-soft:#FBE7D6; --good:#2E7D5B; --good-soft:#E3F2EA;
+    --warn:#B4690E; --warn-soft:#FDF0DC;
+    --shadow:0 4px 24px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1113; --card:#181C1F; --ink:#F2F4F5; --muted:#9AA4AE; --faint:#6F7982;
+    --hairline:#282E34; --accent:#FB8B3D; --accent-soft:#3A2411; --good:#4FB088; --good-soft:#14301F;
+    --warn:#E0913A; --warn-soft:#3A2A11;
+    --shadow:0 4px 28px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 16px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    width:100%; max-width:460px; padding:36px 28px 30px;
+  }
+  h1{margin:0 0 6px; font-size:22px; font-weight:700; letter-spacing:-.01em}
+  .sub{margin:0 0 26px; font-size:14.5px; color:var(--muted); line-height:1.5}
+
+  label{display:block; font-size:12.5px; font-weight:700; color:var(--faint); text-transform:uppercase;
+    letter-spacing:.04em; margin-bottom:6px}
+  .field{margin-bottom:16px}
+  input[type=text]{
+    width:100%; font:inherit; font-size:16px; padding:13px 14px; border-radius:12px;
+    border:1.5px solid var(--hairline); background:var(--bg); color:var(--ink); outline:none;
+  }
+  input[type=text]:focus{border-color:var(--accent)}
+
+  .group-row{display:flex; gap:10px; margin-bottom:16px}
+  .group-row .field{flex:1; margin-bottom:0}
+  select{
+    width:100%; font:inherit; font-size:16px; padding:13px 14px; border-radius:12px;
+    border:1.5px solid var(--hairline); background:var(--bg); color:var(--ink); outline:none;
+  }
+
+  button.primary{
+    appearance:none; border:0; width:100%; padding:15px; border-radius:12px;
+    background:var(--accent); color:#fff; font:inherit; font-size:16px; font-weight:700;
+    cursor:pointer; margin-top:4px;
+  }
+  button.primary:active{transform:scale(.98)}
+  @media (prefers-reduced-motion: reduce){ button.primary:active{transform:none} }
+
+  .result{margin-top:26px; padding-top:24px; border-top:1px solid var(--hairline)}
+  .result[hidden]{display:none}
+
+  .code-badge{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:20px;
+    font-weight:700; letter-spacing:.06em; color:var(--accent); background:var(--accent-soft);
+    padding:9px 18px; border-radius:10px; margin-bottom:14px;
+  }
+  .linkbox{
+    display:flex; gap:8px; align-items:stretch; margin-bottom:10px;
+  }
+  .linkbox input{
+    flex:1; min-width:0; font-family:var(--mono); font-size:13px; padding:12px 12px;
+    border-radius:10px; border:1.5px solid var(--hairline); background:var(--bg); color:var(--ink);
+  }
+  .linkbox button{
+    flex:none; border:0; border-radius:10px; padding:0 18px; background:var(--ink); color:var(--card);
+    font:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  .linkbox button.copied{background:var(--good)}
+
+  .note{font-size:13px; color:var(--faint); line-height:1.5; margin-top:4px}
+  .mono{font-family:var(--mono)}
+
+  .callout{
+    border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.5; margin-top:16px;
+  }
+  .callout.warn{background:var(--warn-soft); color:var(--ink); border:1px solid color-mix(in srgb, var(--warn) 30%, transparent)}
+  .callout.good{background:var(--good-soft); color:var(--ink); border:1px solid color-mix(in srgb, var(--good) 30%, transparent)}
+  .callout b{display:block; margin-bottom:4px}
+
+  .steps{margin-top:22px; padding:0; list-style:none; counter-reset:s}
+  .steps li{counter-increment:s; display:flex; gap:12px; font-size:13.5px; color:var(--muted); padding:8px 0}
+  .steps li::before{
+    content:counter(s); flex:none; width:20px; height:20px; border-radius:50%; background:var(--hairline);
+    color:var(--ink); font-size:11px; font-weight:700; display:grid; place-items:center; font-family:var(--mono);
+  }
+  .steps b{color:var(--ink)}
+
+  .theme-btn{
+    position:fixed; top:16px; right:16px; border:1px solid var(--hairline); background:var(--card);
+    color:var(--muted); width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:15px;
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-btn" id="themeToggle" title="Светлая / тёмная тема" aria-label="Переключить тему">◐</button>
+
+<main class="card">
+  <h1>Ссылка для клиента</h1>
+  <p class="sub">Впишите имя и фамилию партнёра — получите его личный код и готовую ссылку на страницу выбора мессенджера. Один партнёр = одна ссылка, менять её потом не нужно.</p>
+
+  <form id="genForm">
+    <div class="field">
+      <label for="fName">Имя партнёра</label>
+      <input type="text" id="fName" placeholder="Кирилл" autocomplete="off" required>
+    </div>
+    <div class="field">
+      <label for="fLast">Фамилия партнёра</label>
+      <input type="text" id="fLast" placeholder="Касаткин" autocomplete="off" required>
+    </div>
+    <div class="group-row">
+      <div class="field">
+        <label for="fGroup">Группа</label>
+        <select id="fGroup">
+          <option value="A">A · сервисы</option>
+          <option value="B">B · оценка авто</option>
+          <option value="C">C · точки контакта</option>
+          <option value="D">D · промышленность</option>
+          <option value="E">E · медиа</option>
+          <option value="?">пилот / не знаю</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="primary">Сгенерировать ссылку</button>
+  </form>
+
+  <div class="result" id="result" hidden>
+    <div class="code-badge" id="codeBadge">—</div>
+    <div class="linkbox">
+      <input type="text" id="linkOut" readonly>
+      <button type="button" id="copyBtn">Копировать</button>
+    </div>
+    <p class="note" id="hostNote"></p>
+
+    <ol class="steps">
+      <li><b>1.</b> Скопируйте ссылку кнопкой выше.</li>
+      <li><b>2.</b> Пришлите её себе на другой телефон — любым способом (тот же WhatsApp себе, заметки, почта).</li>
+      <li><b>3.</b> Откройте ссылку на втором телефоне — попадёте на страницу с тремя значками мессенджеров, код <span id="codeInline">—</span> уже внутри.</li>
+      <li><b>4.</b> Нажмите на каждый значок по очереди — проверьте, что сообщение формируется с этим кодом.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     Куда шлём лог выдачи кода — тот же Apps Script /exec, что принимает
+     заявки с сайта и клики по go.html. Пусто = код всё равно сгенерируется
+     и ссылка будет работать, просто без записи в лист "Партнёры".
+     ===================================================================== */
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycbxpvdCH1yzkL8cPBaW44wZ3TZAQGBh1j6hFWr5RPw5M0IWj_ksiAEOpJwt3qxRwygIo/exec';
+
+  /* ---------- Транслитерация: первые 2 буквы имени + первые 2 буквы фамилии ----------
+     Пример из задания: Кирилл Касаткин → KI + KA → KIKA.
+     Многобуквенные замены (ж→zh, ю→yu и т.п.) — это НЕ баг: если весь код
+     "съедает" одна буква типа "ю", получаются те же 2 латинских символа,
+     просто из одной кириллической буквы, а не из двух. */
+  var TRANSLIT = {
+    'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i',
+    'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t',
+    'у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y',
+    'ь':'','э':'e','ю':'yu','я':'ya'
+  };
+
+  function translitPair(str) {
+    var letters = String(str || '').toLowerCase().replace(/[^a-zа-яё]/gi, '');
+    var out = '';
+    for (var i = 0; i < letters.length && out.length < 2; i++) {
+      var ch = letters[i];
+      out += /[a-z]/.test(ch) ? ch : (TRANSLIT[ch] || 'x');
+    }
+    return (out + 'xx').substring(0, 2).toUpperCase();
+  }
+
+  /* 4 буквы (2+2) + 5 случайных цифр = 9 символов. Никакой проверки на
+     совпадение с уже выданными кодами здесь нет — это пилотная страница
+     для быстрого теста. Для реальной выдачи партнёрам с гарантией
+     уникальности используйте issueCode() в Apps Script (Code.gs). */
+  function genCode(first, last) {
+    var prefix = translitPair(first) + translitPair(last);
+    var digits = '';
+    for (var d = 0; d < 5; d++) digits += Math.floor(Math.random() * 10);
+    return prefix + digits;
+  }
+
+  /* Ссылка на go.html собирается от текущего адреса самой этой страницы —
+     если partner.html открыт по реальному URL (например, GitHub Pages),
+     ссылка получится рабочей и её можно слать на другой телефон. Если
+     открыт как локальный файл (file://), ссылка тоже сгенерируется, но
+     будет вести на файл ЭТОГО компьютера — с другого телефона не откроется
+     (см. предупреждение под ссылкой, оно появляется именно в этом случае). */
+  function buildLink(code) {
+    var here = location.href.split('#')[0].split('?')[0];
+    var base = here.replace(/partner\.html$/i, 'go.html');
+    return base + '?p=' + code;
+  }
+
+  function log(code, name, link) {
+    if (!LOG_URL) return;
+    var payload = JSON.stringify({ type: 'issue', code: code, name: name, link: link });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(LOG_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+      } else {
+        fetch(LOG_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload
+        });
+      }
+    } catch (e) { /* лог не должен мешать выдаче ссылки */ }
+  }
+
+  function copy(str) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(str); return true; }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = str; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, str.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var form = document.getElementById('genForm');
+  var result = document.getElementById('result');
+  var codeBadge = document.getElementById('codeBadge');
+  var codeInline = document.getElementById('codeInline');
+  var linkOut = document.getElementById('linkOut');
+  var copyBtn = document.getElementById('copyBtn');
+  var hostNote = document.getElementById('hostNote');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = document.getElementById('fName').value.trim();
+    var last = document.getElementById('fLast').value.trim();
+    var group = document.getElementById('fGroup').value;
+    if (!first || !last) return;
+
+    var code = genCode(first, last);
+    var link = buildLink(code);
+    var fullName = first + ' ' + last + (group && group !== '?' ? ' · группа ' + group : '');
+
+    codeBadge.textContent = code;
+    codeInline.textContent = code;
+    linkOut.value = link;
+    result.hidden = false;
+    copyBtn.textContent = 'Копировать';
+    copyBtn.classList.remove('copied');
+
+    if (location.protocol === 'file:') {
+      hostNote.innerHTML = '⚠️ Эта страница открыта как локальный файл — ссылка будет работать только на этом компьютере. Чтобы открыть её с другого телефона, разместите файлы <span class="mono">go.html</span> и <span class="mono">partner.html</span> в интернете (например, GitHub Pages) и откройте эту страницу уже оттуда.';
+    } else {
+      hostNote.textContent = 'Ссылка ведёт на ' + link.replace(/^https?:\/\//, '').split('/')[0] + ' — должна открыться на любом устройстве.';
+    }
+
+    log(code, fullName, link);
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var ok = copy(linkOut.value);
+    copyBtn.textContent = ok ? 'Скопировано ✓' : 'Не вышло — скопируйте вручную';
+    copyBtn.classList.toggle('copied', ok);
+    if (ok) setTimeout(function () { copyBtn.textContent = 'Копировать'; copyBtn.classList.remove('copied'); }, 2200);
+  });
+
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    function current() {
+      if (root.dataset.theme) return root.dataset.theme;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    btn.addEventListener('click', function () { root.dataset.theme = current() === 'dark' ? 'light' : 'dark'; });
+  })();
+})();
+</script>
+
+</body>
+</html>
